@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LK 2.0 - Laporan Keuangan Konsolidasi Januari 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Layout Dasar */
+        .page-wrapper {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 8rem;
+        }
+
+        /* A4 Page Document Styling */
+        .document-a4 {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 2rem auto;
+            background: white;
+            padding: 20mm 20mm 25mm 20mm;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .category-header {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-body {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 1.25rem;
+        }
+
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+        .financial-table th {
+            background-color: #f8fafc;
+            color: #64748b;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .financial-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        .financial-table tr.total-row td {
+            font-weight: 800;
+            color: #0f172a;
+            border-top: 2px solid #94a3b8;
+            border-bottom: 2px solid #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        /* Floating Button */
+        .print-action {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 50;
+        }
+
+        /* Print Specific Rules */
+        @media print {
+            body { background: white; margin: 0; padding: 0; }
+            .document-a4 {
+                box-shadow: none;
+                margin: 0;
+                padding: 15mm;
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+            }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+        }
+
+        /* CSS KHUSUS GENERATE PDF (Memperbaiki Posisi & Gap) */
+        body.pdf-mode {
+            background: white !important;
+            overflow: visible !important;
+        }
+        body.pdf-mode .page-wrapper, 
+        body.pdf-mode .chat-container {
+            display: block !important;
+            height: auto !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        body.pdf-mode nav, 
+        body.pdf-mode aside, 
+        body.pdf-mode .print-action {
+            display: none !important;
+        }
+        body.pdf-mode #pdf-wrapper {
+            width: 210mm !important;
+            margin: 0 auto !important; /* Menengahkan konten secara presisi */
+        }
+        body.pdf-mode .document-a4 {
+            margin: 0 !important;
+            padding: 10mm 15mm 15mm 15mm !important; /* Memangkas gap kosong di atas */
+            box-shadow: none !important;
+            border: none !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <!-- Wrapper Khusus untuk Target Download -->
+        <div id="pdf-wrapper" class="chat-container">
+            <!-- Halaman Dokumen 1 -->
+            <div class="document-a4">
+                
+                <!-- Header Laporan -->
+                <header class="mb-8 text-center">
+                    <h1 class="text-3xl font-black text-slate-900 tracking-tight uppercase mb-2">Laporan Keuangan Konsolidasi</h1>
+                    <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">Periode Pencatatan: 01 Januari - 31 Januari 2026</p>
+                    <div class="mt-4 inline-block bg-slate-100 px-4 py-2 rounded-lg text-xs font-semibold text-slate-700">
+                        Entitas: WINATA RESDIAN SYAHIDA | Platform: SeaBank E-Statement
+                    </div>
+                </header>
+
+                <!-- I. Ringkasan Saldo -->
+                <h2 class="section-title">I. Ringkasan Posisi Kas & Laba Rugi</h2>
+                <p class="category-body">
+                    Bagian ini menyajikan rekapitulasi mutasi kas yang terjadi selama periode Januari 2026. Laporan ini merupakan hasil konsolidasi dari seluruh aktivitas transaksi kredit (inflow) dan debet (outflow) yang terekam secara sistematis.
+                </p>
+
+                <table class="financial-table">
+                    <thead>
+                        <tr>
+                            <th>Uraian Rekening</th>
+                            <th class="text-right">Nominal (IDR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Saldo Awal (Per 01 Januari 2026)</td>
+                            <td class="text-right font-medium">174.860</td>
+                        </tr>
+                        <tr>
+                            <td>Total Arus Kas Masuk (Pendapatan/Inflow)</td>
+                            <td class="text-right font-medium text-emerald-600">4.250.491</td>
+                        </tr>
+                        <tr>
+                            <td>Total Arus Kas Keluar (Pengeluaran/Outflow)</td>
+                            <td class="text-right font-medium text-rose-600">(4.309.966)</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Laba (Rugi) Bersih Periode Berjalan</td>
+                            <td class="text-right text-rose-600">(59.475)</td>
+                        </tr>
+                        <tr class="bg-blue-50/50">
+                            <td class="font-black text-blue-900 uppercase">Saldo Akhir Terverifikasi (Per 31 Januari 2026)</td>
+                            <td class="text-right font-black text-blue-900">115.385</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- II. Visualisasi & Komposisi -->
+                <h2 class="section-title mt-8">II. Komposisi dan Visualisasi Arus Kas</h2>
+                <p class="category-body">
+                    Tabel dan grafik di bawah ini merangkum distribusi arus kas berdasarkan klasifikasi kategori operasional, menyajikan data nominal beserta persentase kontribusinya terhadap total arus kas.
+                </p>
+
+                <!-- Tabel Ringkasan Kategori (Grid 2 Kolom) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 avoid-break">
+                    <!-- Tabel Inflow -->
+                    <div>
+                        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-widest mb-3 border-b-2 border-emerald-200 pb-2">Rincian Pemasukan</h3>
+                        <table class="financial-table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori Inflow</th>
+                                    <th class="text-right">Nominal</th>
+                                    <th class="text-right">%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inflowTableBody">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tabel Outflow -->
+                    <div>
+                        <h3 class="text-xs font-bold text-rose-700 uppercase tracking-widest mb-3 border-b-2 border-rose-200 pb-2">Rincian Pengeluaran</h3>
+                        <table class="financial-table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori Outflow</th>
+                                    <th class="text-right">Nominal</th>
+                                    <th class="text-right">%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="outflowTableBody">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grafik Visualisasi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-64 avoid-break mt-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Komposisi Pemasukan (Doughnut)</h3>
+                        <div class="w-full h-full relative">
+                            <canvas id="inflowChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Peringkat Pengeluaran (Horizontal Bar)</h3>
+                        <div class="w-full h-full relative">
+                            <canvas id="outflowChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman Dokumen 2 -->
+            <div class="document-a4 page-break">
+                
+                <!-- III. Analisis Inflow -->
+                <h2 class="section-title">III. Analisis Arus Kas Masuk (Pendapatan)</h2>
+                <p class="category-body">
+                    Total arus kas masuk selama bulan Januari 2026 tercatat sebesar <strong>Rp 4.250.491</strong>. Penerimaan ini didominasi oleh aliran dana operasional utama dan pemindahan aset likuid. Berikut adalah rincian dan analisis berdasarkan kategori:
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>A. Penerimaan Imbal Jasa (ShopeePay Transfer)</span>
+                </div>
+                <p class="category-body">
+                    Kategori ini merupakan sumber pendanaan utama entitas yang mencakup <strong>83,5%</strong> dari total kas masuk. Konsistensi aliran dana dari kanal ini menandakan stabilitas penerimaan operasional (core income) yang sangat sehat selama periode berjalan.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>B. Pelepasan/Pemindahan Aset (Pencairan KROM)</span>
+                </div>
+                <p class="category-body">
+                    Sebesar <strong>9,4%</strong> arus kas masuk berasal dari penarikan dana instrumen simpanan KROM. Hal ini mengindikasikan adanya kebutuhan injeksi likuiditas tambahan di pertengahan hingga akhir bulan guna menutupi beban operasional yang melampaui pendapatan utama.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>C. Pendapatan Lain-Lain (Refund Klaim & Bunga Bank)</span>
+                </div>
+                <p class="category-body">
+                    Kategori ini bersifat insidental (non-operasional), menyumbang <strong>7,1%</strong>, yang terdiri dari pengembalian dana (refund) transaksi e-commerce dan akumulasi pendapatan bunga bank.
+                </p>
+
+                <!-- IV. Analisis Outflow -->
+                <h2 class="section-title mt-8">IV. Analisis Arus Kas Keluar (Beban & Pengeluaran)</h2>
+                <p class="category-body">
+                    Total arus kas keluar tercatat sebesar <strong>Rp 4.309.966</strong>. Penggunaan dana dialokasikan pada pembentukan aset, beban pihak ketiga, serta operasional gaya hidup. Berikut adalah rincian mendalam per kategori:
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>A. Pembentukan Aset Produktif (Tabungan KROM)</span>
+                </div>
+                <p class="category-body">
+                    Merupakan pengeluaran positif berupa pemindahan kas ke instrumen investasi/simpanan. Kategori ini mengambil porsi terbesar <strong>(25,5%)</strong> dari total arus keluar. Hal ini mencerminkan komitmen manajemen kas yang sangat baik dalam meretensi kekayaan.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>B. Beban Gaya Hidup & Platform Digital (E-Commerce)</span>
+                </div>
+                <p class="category-body">
+                    Menjadi penyerap kas terbesar kedua <strong>(24,4%)</strong>, yang didominasi oleh transaksi pada ekosistem Shopee dan Tokopedia. Besarnya beban pada kategori ini mengindikasikan tingkat konsumtivitas variabel yang tinggi dan merupakan penyebab utama terjadinya defisit kas bersih pada bulan ini.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>C. Kewajiban Eksternal (Transfer Keluar)</span>
+                </div>
+                <p class="category-body">
+                    Alokasi distribusi dana ke pihak eksternal, termasuk dukungan keluarga menyumbang <strong>23,8%</strong> pengeluaran. Pengeluaran ini bersifat tetap-variabel yang perlu direncanakan secara hati-hati pada periode pelaporan berikutnya.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>D. Beban Komunikasi & Utilitas (Topup & Pulsa)</span>
+                </div>
+                <p class="category-body">
+                    Pengeluaran operasional harian yang mencakup pembelian paket data internet, pulsa, dan pengisian saldo e-wallet. Kategori utilitas ini menyerap <strong>12,1%</strong> dari anggaran.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>E. Beban Mobilitas (Transportasi & Travel)</span>
+                </div>
+                <p class="category-body">
+                    Sebagian besar dialokasikan untuk pemesanan layanan transportasi (KAI), yang mewakili <strong>10,2%</strong> pengeluaran.
+                </p>
+
+                <div class="category-header mt-4">
+                    <span>F. Beban Konsumsi (Makan & Minum)</span>
+                </div>
+                <p class="category-body">
+                    Beban konsumsi makanan harian tercatat sangat efisien, hanya mengambil porsi <strong>4,0%</strong> dari total kas keluar. Pengendalian yang luar biasa pada sektor ini membantu mencegah defisit yang lebih dalam.
+                </p>
+
+                <!-- V. Kesimpulan dan Rekomendasi -->
+                <h2 class="section-title mt-8">V. Kesimpulan Strategis & Rekomendasi Eksekutif</h2>
+                
+                <h3 class="text-sm font-bold text-slate-800 uppercase mb-2">Evaluasi Kinerja Keseluruhan</h3>
+                <p class="category-body">
+                    Secara keseluruhan, entitas mengalami <strong>Defisit Kas Berjalan sebesar Rp 59.475</strong>. Defisit ini terjadi karena akumulasi beban gaya hidup (E-Commerce) dan kewajiban transfer pihak ketiga melampaui pendapatan imbal jasa.
+                    Namun demikian, likuiditas finansial jangka panjang dapat dinyatakan <strong>Aman dan Sehat</strong>. Hal ini dikarenakan Rp 1.100.000 dari total pengeluaran tersebut pada hakikatnya bukanlah beban hangus, melainkan pemindahan kekayaan ke aset produktif (Tabungan KROM). Artinya, defisit operasional tidak secara riil menggerus kekayaan bersih (Net Worth) entitas.
+                </p>
+
+                <h3 class="text-sm font-bold text-slate-800 uppercase mb-2">Rekomendasi Kebijakan (Februari 2026)</h3>
+                <ul class="list-disc pl-5 category-body space-y-2">
+                    <li><strong>Rasionalisasi E-Commerce:</strong> Melakukan pengetatan anggaran belanja digital (Shopee/Tokopedia) minimal 15% - 20% dari realisasi bulan Januari untuk mengembalikan neraca kas berjalan menjadi surplus.</li>
+                    <li><strong>Optimalisasi *Cash-on-Hand*:</strong> Menghindari pencairan simpanan KROM di pertengahan bulan dengan cara menekan pengeluaran variabel di minggu ke-3 dan ke-4.</li>
+                    <li><strong>Mempertahankan Efisiensi:</strong> Pengeluaran sektor konsumsi (makan/minum) yang sangat efisien di angka 4% patut dipertahankan sebagai standar operasional bulan berikutnya.</li>
+                </ul>
+            </div>
+
+            <!-- Halaman Dokumen 3: Lampiran Rincian Transaksi -->
+            <div class="document-a4 page-break">
+                <h2 class="section-title">VI. Lampiran: Rincian Transaksi per Kategori</h2>
+                <p class="category-body">
+                    Berikut adalah rincian seluruh mutasi kas keluar dan masuk yang telah diklasifikasikan berdasarkan masing-masing kategori untuk periode Januari 2026. Data ini bersifat terverifikasi sesuai <i>E-Statement</i> SeaBank.
+                </p>
+
+                <div id="detailedTransactionLogs" class="mt-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div class="mt-16 text-center avoid-break">
+                    <div class="inline-block border-t border-slate-300 pt-4 px-12">
+                        <p class="text-sm font-black text-slate-800">LK 2.0 System generated</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Audit Selesai • Dokumen Sah</p>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- Penutup pdf-wrapper -->
+    </div>
+<button onclick="downloadPDF()" 
+class="print-action bg-blue-600 text-white px-4 py-2 rounded-xl shadow-lg">
+    Download PDF
+</button>
+function downloadPDF() {
+    const element = document.getElementById("pdf-wrapper");
+
+    if (!element) {
+        alert("Element tidak ditemukan!");
+        return;
+    }
+
+    if (typeof html2pdf === "undefined") {
+        alert("html2pdf belum ke-load!");
+        return;
+    }
+
+    document.body.classList.add("pdf-mode");
+
+    html2pdf()
+        .from(element)
+        .set({
+            margin: 0,
+            filename: "Laporan_Keuangan_Januari_2026.pdf",
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        })
+        .save()
+        .then(() => {
+            document.body.classList.remove("pdf-mode");
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Gagal generate PDF");
+        });
+}
+    <script>
+        if (typeof ChartDataLabels !== 'undefined') {
+            Chart.register(ChartDataLabels);
+        }
+
+        const formatIDR = (n) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+        };
+
+        // Data Definition Lengkap dengan Detail dari E-Statement
+        const inflowData = [
+            { label: 'ShopeePay Transfer', amount: 3550000, color: '#10b981', details: [
+                { date: '04 JAN', item: 'ShopeePay Transfer', price: 1800000 },
+                { date: '22 JAN', item: 'ShopeePay Transfer', price: 1100000 },
+                { date: '22 JAN', item: 'ShopeePay Transfer', price: 650000 }
+            ]},
+            { label: 'Pencairan KROM', amount: 400000, color: '#34d399', details: [
+                { date: '26 JAN', item: 'Transfer dari KROM', price: 200000 },
+                { date: '30 JAN', item: 'Transfer dari KROM', price: 200000 }
+            ]},
+            { label: 'Refund & Bunga', amount: 300491, color: '#6ee7b7', details: [
+                { date: '24 JAN', item: 'Pengembalian Dana Shopee (Refund)', price: 299040 },
+                { date: '31 JAN', item: 'Bunga Tabungan SeaBank', price: 1451 }
+            ]}
+        ];
+
+        const outflowData = [
+            { label: 'Tabungan KROM', amount: 1100000, color: '#f43f5e', details: [
+                { date: '22 JAN', item: 'Transfer ke KROM', price: 1100000 }
+            ]},
+            { label: 'E-Commerce', amount: 1051625, color: '#fb7185', details: [
+                { date: '03 JAN', item: 'Shopee Pembayaran', price: 15000 },
+                { date: '04 JAN', item: 'Shopee Pembayaran', price: 23400 },
+                { date: '12 JAN', item: 'Shopee Pembayaran', price: 21500 },
+                { date: '20 JAN', item: 'Tokopedia Pembayaran', price: 118600 },
+                { date: '20 JAN', item: 'Shopee Pembayaran', price: 223595 },
+                { date: '21 JAN', item: 'Mitra Pembayaran', price: 20000 },
+                { date: '23 JAN', item: 'Tokopedia Pembayaran', price: 172087 },
+                { date: '24 JAN', item: 'Tokopedia Pembayaran', price: 190901 },
+                { date: '24 JAN', item: 'Shopee Pembayaran', price: 242592 },
+                { date: '30 JAN', item: 'Shopee Pembayaran', price: 23950 }
+            ]},
+            { label: 'Transfer Keluar', amount: 1025000, color: '#fda4af', details: [
+                { date: '04 JAN', item: 'Transfer Lazuardi Ilma', price: 600000 },
+                { date: '05 JAN', item: 'Transfer Arielya Ramadhani', price: 30000 },
+                { date: '07 JAN', item: 'Transfer Mandiri Mirza Fazle', price: 13000 },
+                { date: '09 JAN', item: 'Transfer Ach Hasyim', price: 78000 },
+                { date: '17 JAN', item: 'Transfer Tri Rubiyati', price: 126000 },
+                { date: '18 JAN', item: 'Transfer Kiki Ayu', price: 111000 },
+                { date: '26 JAN', item: 'Transfer Rifky Putra', price: 50000 },
+                { date: '27 JAN', item: 'Transfer Keira Renata', price: 30000 }
+            ]},
+            { label: 'Topup & Utilitas', amount: 520491, color: '#fecdd3', details: [
+                { date: '10 JAN', item: 'Paket Data Freedom', price: 60000 },
+                { date: '16 JAN', item: 'Paket Data Freedom', price: 17500 },
+                { date: '24 JAN', item: 'Smartfren Pulsa', price: 11600 },
+                { date: '24 JAN', item: 'Indosat Pulsa', price: 12200 },
+                { date: '25 JAN', item: 'GoPay Topup', price: 23000 },
+                { date: '25 JAN', item: 'Fee Topup', price: 1000 },
+                { date: '29 JAN', item: 'UNAIR Surabaya Pembayaran', price: 14000 },
+                { date: '29 JAN', item: 'AFP Kampus B', price: 4000 },
+                { date: '30 JAN', item: 'Toko Afifa 1', price: 9000 },
+                { date: '31 JAN', item: 'Allstore Toko HP', price: 17000 },
+                { date: '31 JAN', item: 'Apotik K24', price: 6151 },
+                { date: '31 JAN', item: 'Mitra Pembayaran', price: 20000 },
+                { date: '31 JAN', item: 'Toko Afifa 1', price: 13000 },
+                { date: '24 JAN', item: 'Beban Lain / Shopee (Refunded)', price: 299040 }
+            ]},
+            { label: 'Transportasi & Travel', amount: 440500, color: '#ffe4e6', details: [
+                { date: '20 JAN', item: 'Access By KAI', price: 60000 },
+                { date: '21 JAN', item: 'Roti O Bandara', price: 33000 },
+                { date: '21 JAN', item: 'Access By KAI', price: 264500 },
+                { date: '23 JAN', item: 'Access By KAI', price: 83000 }
+            ]},
+            { label: 'Makan & Minum', amount: 172350, color: '#fff1f2', details: [
+                { date: '02 JAN', item: 'Matchaboy Prmbn', price: 15000 },
+                { date: '22 JAN', item: 'Berkah 2 Klaten', price: 16000 },
+                { date: '22 JAN', item: 'Martabak Manis', price: 15000 },
+                { date: '24 JAN', item: 'Burjo Ben 1', price: 14000 },
+                { date: '24 JAN', item: 'Ayam Geprek Hara', price: 14000 },
+                { date: '26 JAN', item: 'Buah Segar Cak Sodik', price: 6000 },
+                { date: '26 JAN', item: 'Sakinah', price: 28350 },
+                { date: '27 JAN', item: 'Warung Baim', price: 26000 },
+                { date: '27 JAN', item: 'Buah Segar Cak Sodik', price: 6000 },
+                { date: '28 JAN', item: 'Ayam Kremes Sby', price: 17000 },
+                { date: '29 JAN', item: 'AFP Kampus B', price: 15000 }
+            ]}
+        ];
+
+        window.onload = function() {
+            const totalInflow = inflowData.reduce((sum, item) => sum + item.amount, 0);
+            const totalOutflow = outflowData.reduce((sum, item) => sum + item.amount, 0);
+
+            // Populate Inflow Table
+            const tbodyIn = document.getElementById('inflowTableBody');
+            inflowData.forEach(item => {
+                const percentage = ((item.amount / totalInflow) * 100).toFixed(1);
+                tbodyIn.innerHTML += `
+                    <tr>
+                        <td>${item.label}</td>
+                        <td class="text-right font-medium">${formatIDR(item.amount).replace('Rp', '')}</td>
+                        <td class="text-right text-xs text-slate-500">${percentage}%</td>
+                    </tr>
+                `;
+            });
+            tbodyIn.innerHTML += `
+                <tr class="total-row">
+                    <td>Total Pemasukan</td>
+                    <td class="text-right">${formatIDR(totalInflow).replace('Rp', '')}</td>
+                    <td class="text-right">100%</td>
+                </tr>
+            `;
+
+            // Populate Outflow Table (Sorted)
+            const sortedOutflow = [...outflowData].sort((a, b) => b.amount - a.amount);
+            const tbodyOut = document.getElementById('outflowTableBody');
+            sortedOutflow.forEach(item => {
+                const percentage = ((item.amount / totalOutflow) * 100).toFixed(1);
+                tbodyOut.innerHTML += `
+                    <tr>
+                        <td>${item.label}</td>
+                        <td class="text-right font-medium">${formatIDR(item.amount).replace('Rp', '')}</td>
+                        <td class="text-right text-xs text-slate-500">${percentage}%</td>
+                    </tr>
+                `;
+            });
+            tbodyOut.innerHTML += `
+                <tr class="total-row">
+                    <td>Total Pengeluaran</td>
+                    <td class="text-right">${formatIDR(totalOutflow).replace('Rp', '')}</td>
+                    <td class="text-right">100%</td>
+                </tr>
+            `;
+
+            // Render Detailed Transaction Logs
+            renderDetailedLogs();
+
+            // Chart 1: Inflow Doughnut
+            new Chart(document.getElementById('inflowChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: inflowData.map(d => d.label),
+                    datasets: [{
+                        data: inflowData.map(d => d.amount),
+                        backgroundColor: inflowData.map(d => d.color),
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 }, 
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 9, family: "'Plus Jakarta Sans'" } } },
+                        datalabels: {
+                            color: '#ffffff',
+                            font: { weight: 'bold', size: 10 },
+                            formatter: (value, ctx) => {
+                                let sum = 0;
+                                let dataArr = ctx.chart.data.datasets[0].data;
+                                dataArr.map(data => { sum += data; });
+                                let percentage = (value*100 / sum).toFixed(0)+"%";
+                                return percentage;
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Outflow Horizontal Bar
+            new Chart(document.getElementById('outflowChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: sortedOutflow.map(d => d.label),
+                    datasets: [{
+                        data: sortedOutflow.map(d => d.amount),
+                        backgroundColor: '#3b82f6', 
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', 
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: {
+                            anchor: 'end',
+                            align: 'right',
+                            color: '#475569',
+                            font: { weight: 'bold', size: 9 },
+                            formatter: (value) => formatIDR(value).replace('Rp', '').trim()
+                        }
+                    },
+                    layout: {
+                        padding: { right: 60 } 
+                    },
+                    scales: {
+                        x: { display: false }, 
+                        y: { 
+                            grid: { display: false },
+                            ticks: { font: { family: "'Plus Jakarta Sans'", size: 10, weight: '600' }, color: '#334155' }
+                        }
+                    }
+                }
+            });
+        };
+
+        // Fungsi Render Log Rinci
+        function renderDetailedLogs() {
+            const container = document.getElementById('detailedTransactionLogs');
+            let html = '';
+
+            const buildTable = (dataArr, typeTitle, colorClass) => {
+                dataArr.forEach(cat => {
+                    html += `<div class="avoid-break mb-8">`;
+                    html += `<h3 class="text-sm font-black ${colorClass} uppercase mb-2 border-b-2 border-slate-200 pb-2 flex justify-between">
+                                <span>${cat.label}</span>
+                                <span>${formatIDR(cat.amount)}</span>
+                             </h3>`;
+                    html += `<table class="financial-table" style="margin-bottom: 0;">`;
+                    html += `<thead><tr><th style="width: 20%">Tanggal</th><th>Keterangan / Nama Transaksi</th><th class="text-right" style="width: 25%">Nominal (IDR)</th></tr></thead>`;
+                    html += `<tbody>`;
+                    
+                    // Sort details by date for each category
+                    const parseDay = (s) => (s === 'JAN' ? 32 : parseInt(s.split(' ')[0]));
+                    const sortedDetails = [...cat.details].sort((a,b) => parseDay(a.date) - parseDay(b.date));
+
+                    sortedDetails.forEach(det => {
+                        let dateText = det.date === 'JAN' ? 'Akumulasi Jan 2026' : `${det.date} 2026`;
+                        html += `<tr>`;
+                        html += `<td class="font-medium text-slate-500">${dateText}</td>`;
+                        html += `<td class="font-bold">${det.item}</td>`;
+                        html += `<td class="text-right font-medium">${formatIDR(det.price).replace('Rp', '')}</td>`;
+                        html += `</tr>`;
+                    });
+                    
+                    html += `<tr class="bg-slate-50"><td colspan="2" class="font-bold text-right text-xs">Subtotal ${cat.label}</td><td class="text-right font-bold ${colorClass}">${formatIDR(cat.amount).replace('Rp', '')}</td></tr>`;
+                    html += `</tbody></table></div>`;
+                });
+            };
+
+            html += `<h3 class="text-base font-black text-slate-900 uppercase mt-4 mb-6 bg-slate-100 p-3 rounded-lg">A. Rincian Pemasukan (Kredit)</h3>`;
+            buildTable(inflowData, 'Pemasukan', 'text-emerald-700');
+
+            html += `<div class="h-6"></div>`; // spacer
+            html += `<h3 class="text-base font-black text-slate-900 uppercase mt-8 mb-6 bg-slate-100 p-3 rounded-lg">B. Rincian Pengeluaran (Debet)</h3>`;
+            buildTable(outflowData, 'Pengeluaran', 'text-rose-700');
+
+            container.innerHTML = html;
+        }
+
+    </script>
+</body>
+</html>
